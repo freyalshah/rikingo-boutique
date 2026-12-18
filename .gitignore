@@ -1,0 +1,60 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Patterns without a leading "/" match in every folder, so they cover apps/web and apps/api too.
+
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+coverage/
+
+# next.js (apps/web)
+.next/
+out/
+next-env.d.ts
+
+# nest.js build output (apps/api)
+dist/
+
+# production
+build/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# database data, dumps and backups: never commit
+*.dump
+*.backup
+*.bak
+*.sql.gz
+dumps/
+backups/
+pgdata/
+*.sqlite
+*.db
+
+# original product photos (website copies live in apps/web/public/products)
+/images/

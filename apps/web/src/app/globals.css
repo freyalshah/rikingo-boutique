@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Rikingo brand theme: Plum & blush.
+   Use in classes like bg-brand, bg-blush, bg-accent, hover:bg-accent-dark.
+   Gold is too light for white text or small text on white: put ink text
+   on gold buttons, and use plum (text-brand) for prices and links. */
+@theme {
+  --color-brand: #5b1e4d; /* plum: header, footer, headings */
+  --color-blush: #f6e1dc; /* section backgrounds, hero */
+  --color-accent: #c8a04a; /* gold: buttons, badges, offers */
+  --color-accent-dark: #b08a36; /* button hover */
+  --color-ink: #241520; /* body text */
+  --color-muted: #6e5a66; /* secondary text */
+  --color-line: #ecd9d4; /* borders */
+
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
