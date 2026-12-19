@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { formatPrice, getProducts, type Product } from "@/lib/api";
+import { formatPrice, getProducts, imageSrc, type Product } from "@/lib/api";
 
 export default function Home() {
   return (
@@ -54,11 +54,11 @@ async function ProductGrid() {
       {products.map((p) => (
         <article key={p.id} className="group">
           <div className="aspect-[4/5] overflow-hidden rounded-xl bg-blush transition group-hover:ring-2 group-hover:ring-accent">
-            {p.imageUrl && (
+            {p.mainImageId !== null && (
               // Plain <img>, not next/image: its optimizer uses native binaries
               // that Windows Application Control blocks on the dev machine.
               <img
-                src={p.imageUrl}
+                src={imageSrc(p.mainImageId)}
                 alt={p.name}
                 loading="lazy"
                 className="h-full w-full object-cover object-top"

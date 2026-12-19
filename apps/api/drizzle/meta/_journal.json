@@ -15,6 +15,13 @@
       "when": 1797602478179,
       "tag": "0001_auth_and_images",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797677108154,
+      "tag": "0002_drop_product_image_url",
+      "breakpoints": true
     }
   ]
 }

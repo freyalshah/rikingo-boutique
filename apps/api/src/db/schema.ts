@@ -38,7 +38,7 @@ export const products = pgTable("products", {
   description: text("description").notNull().default(""),
   price: integer("price").notNull(),
   salePrice: integer("sale_price"), // null = not on sale
-  imageUrl: text("image_url"),
+  // Photos live in product_images, not here.
   active: boolean("active").notNull().default(true), // hide without deleting
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
