@@ -1,4 +1,5 @@
 import { Controller, Get, NotFoundException, Param } from '@nestjs/common';
+import { Public } from '@nestjs/authentication';
 import { z } from 'zod';
 import { ProductsService } from './products.service.js';
 
@@ -6,6 +7,8 @@ import { ProductsService } from './products.service.js';
 // that isn't a positive whole number gets a 400 before the database is asked.
 const idSchema = z.coerce.number().int().positive();
 
+// Public: anyone can browse the shop without signing in.
+@Public()
 @Controller('products')
 export class ProductsController {
   constructor(private readonly products: ProductsService) {}

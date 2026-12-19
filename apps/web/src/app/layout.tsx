@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { AccountArea, AccountAreaFallback } from "@/components/AccountArea";
 import { Logo } from "@/components/Logo";
 import { Jost, Marcellus } from "next/font/google";
 import "./globals.css";
@@ -30,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <header className="bg-brand text-white">
-          {/* Phones: logo + cart on top, links on their own row below.
+          {/* Phones: logo + account on top, links on their own row below.
               From sm up: everything on one row. */}
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4">
             <Link href="/" aria-label="Rikingo Boutique home" className="mr-auto">
@@ -46,12 +48,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </Link>
               ))}
             </nav>
-            <Link
-              href="/"
-              className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-ink hover:bg-accent-dark"
-            >
-              Cart (0)
-            </Link>
+            {/* Reads the sign-in cookie, so it renders per request; the rest
+                of the header is built ahead of time and shows instantly. */}
+            <Suspense fallback={<AccountAreaFallback />}>
+              <AccountArea />
+            </Suspense>
           </div>
         </header>
 

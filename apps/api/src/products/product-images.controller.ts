@@ -1,10 +1,13 @@
 import { Controller, Get, NotFoundException, Param, StreamableFile } from '@nestjs/common';
+import { Public } from '@nestjs/authentication';
 import { z } from 'zod';
 import { ProductsService } from './products.service.js';
 
 const idSchema = z.coerce.number().int().positive();
 
 // Serves the photo bytes stored in product_images, so an <img> can point here.
+// Public: browsers load photos without a token.
+@Public()
 @Controller('product-images')
 export class ProductImagesController {
   constructor(private readonly products: ProductsService) {}

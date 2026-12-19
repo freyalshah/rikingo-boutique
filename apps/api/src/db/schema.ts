@@ -3,6 +3,7 @@ import {
   customType,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   serial,
@@ -31,6 +32,34 @@ export const users = pgTable("users", {
   role: userRole("role").notNull().default("customer"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// Refresh tokens, in the shape @nestjs/authentication's RefreshTokenStore
+// expects (RefreshTokenRecord). Access tokens are JWTs and are never stored.
+// One sign-in = one family; every refresh uses up the current token and adds
+// a new row to the same family. Using a used token again means it was
+// copied, so the package revokes the whole family.
+export const sessions = pgTable(
+  "sessions",
+  {
+    id: text("id").primaryKey(), // SHA-256 of the token, never the token itself
+    familyId: text("family_id").notNull(), // random id shared by every token of one sign-in
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    claims: jsonb("claims").$type<Record<string, unknown>>(), // extra JWT claims fixed at sign-in
+    // Times are set by the package's clock, so no database defaults.
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    familyExpiresAt: timestamp("family_expires_at", { withTimezone: true }).notNull(), // refreshing can't go past this
+    usedAt: timestamp("used_at", { withTimezone: true }), // null = not yet exchanged
+    revokedAt: timestamp("revoked_at", { withTimezone: true }), // set on every row of a revoked family
+  },
+  (t) => [
+    index("sessions_family_idx").on(t.familyId),
+    index("sessions_user_idx").on(t.userId),
+    index("sessions_family_expires_idx").on(t.familyExpiresAt), // for deleting finished families
+  ],
+);
 
 export const products = pgTable("products", {
   id: serial("id").primaryKey(), // used in the URL: /products/1
